@@ -3,71 +3,249 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Affiliate Traffic Boost</title>
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Automatic Click Scheduler</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 25px;
     background: #0f172a;
-    color: white;
-    padding: 20px;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
 }
 
 .container {
-    max-width: 550px;
-    margin: 40px auto;
-    background: #1e293b;
-    padding: 25px;
-    border-radius: 20px;
+    max-width: 1000px;
+    margin: auto;
 }
 
 h1 {
-    text-align: center;
     color: #38bdf8;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.clock {
+    font-size: 38px;
+    font-weight: bold;
+    text-align: center;
+    color: #4ade80;
+}
+
+.date {
+    text-align: center;
+    color: #94a3b8;
+    margin-top: 10px;
 }
 
 label {
     display: block;
-    margin-top: 20px;
+    margin-top: 15px;
+    margin-bottom: 8px;
 }
 
-input, select, textarea {
+input, select {
     width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    border: 1px solid #64748b;
+    padding: 13px;
+    border: 1px solid #475569;
     border-radius: 8px;
+    background: #ffffff;
+    color: #111827;
     font-size: 16px;
 }
 
 button {
-    width: 100%;
-    padding: 15px;
-    background: #22c55e;
-    color: white;
     border: none;
-    border-radius: 10px;
-    font-size: 17px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
-    margin-top: 20px;
+    margin: 5px 0;
 }
 
-.price {
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.blue {
+    background: #2563eb;
+}
+
+.green {
+    background: #16a34a;
+}
+
+.red {
+    background: #dc2626;
+}
+
+.grey {
+    background: #475569;
+}
+
+.orange {
+    background: #d97706;
+}
+
+.full {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    padding: 20px;
+    background: #334155;
+    border-radius: 12px;
     text-align: center;
-    font-size: 30px;
-    color: #4ade80;
-    margin: 20px;
 }
 
-.notice {
+.stat-value {
+    font-size: 32px;
+    color: #4ade80;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.stat-label {
     color: #cbd5e1;
     font-size: 14px;
 }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border-bottom: 1px solid #475569;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #334155;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.pending {
+    color: #facc15;
+}
+
+.completed {
+    color: #4ade80;
+}
+
+.running {
+    color: #38bdf8;
+}
+
+.missed {
+    color: #f87171;
+}
+
+.progress-container {
+    width: 100%;
+    height: 20px;
+    background: #475569;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #22c55e;
+    transition: width 0.3s;
+}
+
+#history {
+    background: #0f172a;
+    padding: 15px;
+    height: 200px;
+    overflow-y: auto;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+#status {
+    font-weight: bold;
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    flex: 1;
+}
+
+.notice {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+#testTarget {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+}
+
 </style>
 </head>
 
@@ -75,100 +253,871 @@ button {
 
 <div class="container">
 
-<h1>🚀 Affiliate Traffic Boost</h1>
+<h1>Automatic Click Scheduler</h1>
 
-<p style="text-align:center">
-Affiliate promotion campaign enquiry
+<p class="subtitle">
+    Local Automation Testing Dashboard
 </p>
 
-<form id="orderForm">
+<!-- CLOCK -->
 
-<label>Affiliate Website Link</label>
-<input type="url" id="url"
-placeholder="https://example.com/affiliate" required>
+<div class="card">
 
-<label>Select Target Package</label>
+    <div class="clock" id="clock">00:00:00</div>
 
-<select id="package" onchange="updatePrice()">
-    <option value="6" data-clicks="200">
-        200 Clicks - RM6
-    </option>
-    <option value="12" data-clicks="500">
-        500 Clicks - RM12
-    </option>
-    <option value="18" data-clicks="1000">
-        1000 Clicks - RM18
-    </option>
-    <option value="20" data-clicks="1200">
-        1200 Clicks - RM20
-    </option>
-</select>
+    <div class="date" id="currentDate"></div>
 
-<label>Preferred Delivery Period</label>
-<select id="days">
-    <option>1 Day</option>
-    <option>3 Days</option>
-    <option>7 Days</option>
-    <option>15 Days</option>
-    <option>30 Days</option>
-</select>
+    <p class="subtitle">
+        Malaysia Time (GMT+8)
+    </p>
 
-<label>Telegram Username</label>
-<input type="text" id="telegram"
-placeholder="@username" required>
+</div>
 
-<div class="price" id="price">RM6.00</div>
+<!-- ADD SCHEDULE -->
 
-<button type="submit">Generate Enquiry</button>
+<div class="card">
 
-</form>
+    <h2>Schedule Configuration</h2>
 
-<textarea id="result" rows="8" readonly
-placeholder="Your enquiry will appear here">
-</textarea>
+    <label>Scheduled Date</label>
 
-<p class="notice">
-Prototype only. No payment is collected.
-Traffic targets are subject to campaign review
-and genuine visitor availability.
-</p>
+    <input type="date" id="scheduleDate">
+
+    <label>Scheduled Time</label>
+
+    <input type="time" id="scheduleTime"
+           value="07:30">
+
+    <label>Number of Test Clicks</label>
+
+    <input type="number" id="clickCount"
+           value="10" min="1" max="1000">
+
+    <button class="blue full"
+            id="addButton"
+            onclick="addSchedule()">
+
+        + Add Schedule
+
+    </button>
+
+    <button class="grey full"
+            id="cancelEdit"
+            onclick="cancelEdit()"
+            style="display:none">
+
+        Cancel Edit
+
+    </button>
+
+</div>
+
+<!-- STATISTICS -->
+
+<div class="card">
+
+    <h2>Statistics</h2>
+
+    <div class="grid">
+
+        <div class="stat">
+            <div class="stat-label">
+                Total Scheduled
+            </div>
+
+            <div class="stat-value"
+                 id="totalScheduled">0</div>
+        </div>
+
+        <div class="stat">
+
+            <div class="stat-label">
+                Completed Test Clicks
+            </div>
+
+            <div class="stat-value"
+                 id="totalCompleted">0</div>
+
+        </div>
+
+        <div class="stat">
+
+            <div class="stat-label">
+                Remaining Clicks
+            </div>
+
+            <div class="stat-value"
+                 id="totalRemaining">0</div>
+
+        </div>
+
+    </div>
+
+    <div class="progress-container">
+
+        <div class="progress-bar"
+             id="progressBar"></div>
+
+    </div>
+
+    <p id="progressText"
+       style="text-align:center">0%</p>
+
+</div>
+
+<!-- SCHEDULE TABLE -->
+
+<div class="card">
+
+    <h2>Scheduled Tasks</h2>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Target</th>
+                    <th>Completed</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="scheduleList"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- CONTROLS -->
+
+<div class="card">
+
+    <h2>Scheduler Controls</h2>
+
+    <div class="controls">
+
+        <button class="green"
+                onclick="startScheduler()">
+            ▶ Start
+        </button>
+
+        <button class="red"
+                onclick="stopScheduler()">
+            ■ Stop
+        </button>
+
+        <button class="grey"
+                onclick="clearCompleted()">
+            Clear Finished
+        </button>
+
+        <button class="orange"
+                onclick="resetAll()">
+            Reset All
+        </button>
+
+    </div>
+
+    <p id="status" style="color:#f87171">
+        Scheduler Stopped
+    </p>
+
+</div>
+
+<!-- ACTIVITY HISTORY -->
+
+<div class="card">
+
+    <h2>Activity History</h2>
+
+    <div id="history"></div>
+
+    <button class="grey"
+            onclick="clearHistory()">
+
+        Clear History
+
+    </button>
+
+</div>
+
+<!-- NOTICE -->
+
+<div class="card notice">
+
+    This scheduler performs local test clicks only.
+    It does not visit external affiliate websites.
+
+    Keep the browser open and computer awake
+    while the scheduler is running.
+
+</div>
+
+<!-- LOCAL TEST TARGET -->
+
+<button id="testTarget">
+    Local Test Button
+</button>
 
 </div>
 
 <script>
-function updatePrice() {
-    const price = document.getElementById("package").value;
 
-    document.getElementById("price").textContent =
-        "RM" + Number(price).toFixed(2);
+// ================================
+// GLOBAL VARIABLES
+// ================================
+
+const STORAGE_KEY = "localSchedulerV2";
+
+let schedules = [];
+let history = [];
+let running = false;
+let editId = null;
+let activeTask = null;
+
+
+// ================================
+// MALAYSIA DATE AND TIME
+// ================================
+
+function getMalaysiaTime() {
+
+    const parts = new Intl.DateTimeFormat(
+        "en-GB", {
+            timeZone: "Asia/Kuala_Lumpur",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hourCycle: "h23"
+        }
+    ).formatToParts(new Date());
+
+    const p = {};
+
+    parts.forEach(item => {
+        p[item.type] = item.value;
+    });
+
+    return {
+        date: `${p.year}-${p.month}-${p.day}`,
+        time: `${p.hour}:${p.minute}:${p.second}`
+    };
 }
 
-document.getElementById("orderForm")
-.addEventListener("submit", function(event) {
+function updateClock() {
 
-    event.preventDefault();
+    const now = getMalaysiaTime();
 
-    const url = document.getElementById("url").value;
-    const host = new URL(url).hostname.toLowerCase();
+    document.getElementById("clock")
+        .textContent = now.time;
 
-    if (/shopee|lazada|shope\\.ee/.test(host)) {
-        alert("Shopee and Lazada links are not supported.");
+    document.getElementById("currentDate")
+        .textContent = now.date;
+}
+
+
+// ================================
+// SAVE AND LOAD
+// ================================
+
+function saveData() {
+
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+                schedules,
+                history
+            })
+        );
+
+    } catch (error) {
+        console.warn("Unable to save data.", error);
+    }
+}
+
+function loadData() {
+
+    try {
+
+        const saved = JSON.parse(
+            localStorage.getItem(STORAGE_KEY)
+        );
+
+        if (saved) {
+
+            schedules = Array.isArray(saved.schedules)
+                ? saved.schedules : [];
+
+            history = Array.isArray(saved.history)
+                ? saved.history : [];
+
+            schedules.forEach(task => {
+
+                if (task.status === "Running") {
+                    task.status = "Pending";
+                }
+
+            });
+        }
+
+    } catch (error) {
+
+        schedules = [];
+        history = [];
+
+    }
+
+    renderSchedules();
+    renderHistory();
+}
+
+
+// ================================
+// ADD OR EDIT SCHEDULE
+// ================================
+
+function addSchedule() {
+
+    const date = document.getElementById(
+        "scheduleDate"
+    ).value;
+
+    const time = document.getElementById(
+        "scheduleTime"
+    ).value;
+
+    const count = Number(
+        document.getElementById("clickCount").value
+    );
+
+    if (!date || !time ||
+        !Number.isInteger(count) ||
+        count < 1 || count > 1000) {
+
+        alert("Please enter valid schedule details.");
         return;
     }
 
-    const pkg = document.getElementById("package");
-    const clicks = pkg.selectedOptions[0].dataset.clicks;
-    const days = document.getElementById("days").value;
-    const telegram = document.getElementById("telegram").value;
+    const now = getMalaysiaTime();
 
-    document.getElementById("result").value =
-        "NEW CAMPAIGN ENQUIRY\n" +
-        "Website: " + url + "\n" +
-        "Target: " + clicks + " clicks\n" +
-        "Duration: " + days + "\n" +
-        "Telegram: " + telegram + "\n" +
-        "Estimated price: RM" + pkg.value;
+    const selected = date + "T" + time;
+
+    const current = now.date + "T" +
+                    now.time.slice(0, 5);
+
+    if (selected < current) {
+
+        alert("Please select a future date and time.");
+        return;
+    }
+
+    if (editId !== null) {
+
+        const task = schedules.find(
+            item => item.id === editId
+        );
+
+        if (task && task.status === "Pending") {
+
+            task.date = date;
+            task.time = time;
+            task.count = count;
+
+            addLog("Schedule updated: " +
+                   date + " " + time);
+        }
+
+    } else {
+
+        schedules.push({
+
+            id: Date.now() + "-" + Math.random(),
+            date: date,
+            time: time,
+            count: count,
+            completed: 0,
+            status: "Pending"
+
+        });
+
+        addLog(
+            "Added: " + date + " " + time +
+            " | " + count + " test clicks"
+        );
+    }
+
+    schedules.sort((a, b) =>
+        (a.date + a.time).localeCompare(
+            b.date + b.time
+        )
+    );
+
+    cancelEdit();
+    saveData();
+    renderSchedules();
+}
+
+
+// ================================
+// EDIT SCHEDULE
+// ================================
+
+function editSchedule(id) {
+
+    const task = schedules.find(
+        item => item.id === id
+    );
+
+    if (!task || task.status !== "Pending") {
+        return;
+    }
+
+    editId = id;
+
+    document.getElementById("scheduleDate")
+        .value = task.date;
+
+    document.getElementById("scheduleTime")
+        .value = task.time;
+
+    document.getElementById("clickCount")
+        .value = task.count;
+
+    document.getElementById("addButton")
+        .textContent = "Save Changes";
+
+    document.getElementById("cancelEdit")
+        .style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function cancelEdit() {
+
+    editId = null;
+
+    document.getElementById("addButton")
+        .textContent = "+ Add Schedule";
+
+    document.getElementById("cancelEdit")
+        .style.display = "none";
+}
+
+
+// ================================
+// DELETE SCHEDULE
+// ================================
+
+function deleteSchedule(id) {
+
+    const task = schedules.find(
+        item => item.id === id
+    );
+
+    if (!task || task.status === "Running") {
+        return;
+    }
+
+    if (!confirm("Delete this schedule?")) {
+        return;
+    }
+
+    schedules = schedules.filter(
+        item => item.id !== id
+    );
+
+    if (editId === id) {
+        cancelEdit();
+    }
+
+    addLog("Schedule deleted");
+
+    saveData();
+    renderSchedules();
+}
+
+
+// ================================
+// DISPLAY SCHEDULES
+// ================================
+
+function renderSchedules() {
+
+    const list = document.getElementById(
+        "scheduleList"
+    );
+
+    list.replaceChildren();
+
+    schedules.forEach(task => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            task.date,
+            task.time,
+            task.count,
+            task.completed,
+            task.status
+        ];
+
+        values.forEach((value, index) => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            if (index === 4) {
+
+                cell.className =
+                    task.status.toLowerCase();
+            }
+
+            row.appendChild(cell);
+        });
+
+        const actions = document.createElement("td");
+
+        const edit = document.createElement("button");
+
+        edit.textContent = "Edit";
+        edit.className = "blue";
+
+        edit.disabled =
+            task.status !== "Pending";
+
+        edit.onclick = () =>
+            editSchedule(task.id);
+
+        const remove = document.createElement("button");
+
+        remove.textContent = "Delete";
+        remove.className = "red";
+
+        remove.disabled =
+            task.status === "Running";
+
+        remove.onclick = () =>
+            deleteSchedule(task.id);
+
+        actions.append(edit, " ", remove);
+
+        row.appendChild(actions);
+
+        list.appendChild(row);
+
+    });
+
+    if (schedules.length === 0) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 6;
+        cell.textContent = "No schedules added.";
+
+        row.appendChild(cell);
+        list.appendChild(row);
+    }
+
+    updateStatistics();
+}
+
+
+// ================================
+// STATISTICS
+// ================================
+
+function updateStatistics() {
+
+    const total = schedules.reduce(
+        (sum, task) => sum + task.count, 0
+    );
+
+    const completed = schedules.reduce(
+        (sum, task) => sum + task.completed, 0
+    );
+
+    const remaining = Math.max(
+        0, total - completed
+    );
+
+    const percentage = total > 0
+        ? completed / total * 100
+        : 0;
+
+    document.getElementById("totalScheduled")
+        .textContent = total;
+
+    document.getElementById("totalCompleted")
+        .textContent = completed;
+
+    document.getElementById("totalRemaining")
+        .textContent = remaining;
+
+    document.getElementById("progressBar")
+        .style.width = percentage + "%";
+
+    document.getElementById("progressText")
+        .textContent = percentage.toFixed(1) + "%";
+}
+
+
+// ================================
+// START AND STOP
+// ================================
+
+function startScheduler() {
+
+    running = true;
+
+    const status = document.getElementById(
+        "status"
+    );
+
+    status.textContent = "Scheduler Running";
+    status.style.color = "#4ade80";
+
+    addLog("Scheduler started");
+
+    checkSchedules();
+}
+
+function stopScheduler() {
+
+    running = false;
+
+    const status = document.getElementById(
+        "status"
+    );
+
+    status.textContent = "Scheduler Stopped";
+    status.style.color = "#f87171";
+
+    addLog("Scheduler stopped");
+
+    saveData();
+}
+
+
+// ================================
+// LOCAL TEST CLICK EXECUTION
+// ================================
+
+document.getElementById("testTarget")
+.addEventListener("click", function() {
+
+    if (activeTask &&
+        activeTask.completed < activeTask.count) {
+
+        activeTask.completed++;
+    }
+
 });
+
+function executeTask(task) {
+
+    task.status = "Running";
+    activeTask = task;
+
+    renderSchedules();
+
+    addLog(
+        "Started: " + task.time +
+        " | Target: " + task.count
+    );
+
+    while (
+        running &&
+        task.completed < task.count
+    ) {
+
+        document.getElementById(
+            "testTarget"
+        ).click();
+
+    }
+
+    task.status =
+        task.completed === task.count
+        ? "Completed" : "Pending";
+
+    activeTask = null;
+
+    addLog(
+        task.status + ": " + task.completed +
+        "/" + task.count + " local test clicks"
+    );
+
+    saveData();
+    renderSchedules();
+}
+
+
+// ================================
+// AUTOMATIC TIME CHECK
+// ================================
+
+function checkSchedules() {
+
+    if (!running) return;
+
+    const now = getMalaysiaTime();
+
+    const current =
+        now.date + "T" + now.time.slice(0, 5);
+
+    let changed = false;
+
+    schedules.forEach(task => {
+
+        if (task.status !== "Pending") {
+            return;
+        }
+
+        const scheduled =
+            task.date + "T" + task.time;
+
+        if (current === scheduled) {
+
+            executeTask(task);
+
+        } else if (current > scheduled) {
+
+            task.status = "Missed";
+            changed = true;
+
+            addLog(
+                "Missed schedule: " +
+                task.date + " " + task.time
+            );
+        }
+
+    });
+
+    if (changed) {
+
+        saveData();
+        renderSchedules();
+    }
+}
+
+
+// ================================
+// ACTIVITY HISTORY
+// ================================
+
+function addLog(message) {
+
+    const now = getMalaysiaTime();
+
+    history.push(
+        "[" + now.date + " " + now.time +
+        "] " + message
+    );
+
+    if (history.length > 300) {
+        history = history.slice(-300);
+    }
+
+    renderHistory();
+    saveData();
+}
+
+function renderHistory() {
+
+    const element = document.getElementById(
+        "history"
+    );
+
+    element.textContent = history.length
+        ? history.join("\n")
+        : "No activity recorded.";
+
+    element.scrollTop = element.scrollHeight;
+}
+
+function clearHistory() {
+
+    history = [];
+
+    renderHistory();
+    saveData();
+}
+
+
+// ================================
+// CLEAR FINISHED TASKS
+// ================================
+
+function clearCompleted() {
+
+    schedules = schedules.filter(
+        task =>
+            task.status !== "Completed" &&
+            task.status !== "Missed"
+    );
+
+    saveData();
+    renderSchedules();
+}
+
+
+// ================================
+// RESET EVERYTHING
+// ================================
+
+function resetAll() {
+
+    if (!confirm(
+        "Delete all schedules and activity history?"
+    )) {
+        return;
+    }
+
+    stopScheduler();
+
+    schedules = [];
+    history = [];
+
+    cancelEdit();
+
+    saveData();
+    renderSchedules();
+    renderHistory();
+}
+
+
+// ================================
+// INITIALIZATION
+// ================================
+
+document.getElementById("scheduleDate")
+    .value = getMalaysiaTime().date;
+
+loadData();
+updateClock();
+
+setInterval(function() {
+
+    updateClock();
+    checkSchedules();
+
+}, 500);
+
 </script>
 
 </body>
