@@ -4,19 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automatic Click Scheduler</title>
+<title>Automatic Test Scheduler</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+
+* { box-sizing: border-box; }
 
 body {
-    margin: 0;
-    padding: 25px;
     background: #0f172a;
     color: white;
     font-family: Arial, sans-serif;
+    padding: 25px;
 }
 
 .container {
@@ -24,76 +22,49 @@ body {
     margin: auto;
 }
 
-h1 {
-    text-align: center;
-    color: #38bdf8;
-}
-
 .card {
     background: #1e293b;
-    padding: 22px;
+    padding: 25px;
     border-radius: 15px;
     margin-bottom: 20px;
 }
 
+h1 { color: #38bdf8; }
+
 label {
     display: block;
     margin-top: 15px;
-    margin-bottom: 8px;
 }
 
 input {
     width: 100%;
     padding: 13px;
+    margin: 8px 0;
     border-radius: 8px;
     border: 1px solid #64748b;
     font-size: 16px;
 }
 
 button {
-    padding: 12px 18px;
     border: none;
     border-radius: 8px;
+    padding: 13px 20px;
+    margin: 8px 0;
     color: white;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 10px;
 }
 
-button:hover {
-    opacity: 0.85;
-}
+.blue { background: #2563eb; }
+.green { background: #16a34a; }
+.red { background: #dc2626; }
 
-.blue {
-    background: #2563eb;
-}
-
-.green {
-    background: #16a34a;
-}
-
-.red {
-    background: #dc2626;
-}
-
-.grey {
-    background: #475569;
-}
-
-.full {
-    width: 100%;
-}
+.full { width: 100%; }
 
 .clock {
+    text-align: center;
     font-size: 38px;
     color: #4ade80;
-    text-align: center;
-    font-weight: bold;
-}
-
-.subtitle {
-    color: #94a3b8;
-    text-align: center;
 }
 
 .grid {
@@ -104,14 +75,14 @@ button:hover {
 
 .stat {
     background: #334155;
-    border-radius: 10px;
     padding: 20px;
+    border-radius: 10px;
     text-align: center;
 }
 
 .number {
-    color: #4ade80;
     font-size: 32px;
+    color: #4ade80;
     margin-top: 10px;
 }
 
@@ -124,15 +95,6 @@ th, td {
     padding: 12px;
     border-bottom: 1px solid #475569;
     text-align: center;
-    overflow-wrap: anywhere;
-}
-
-th {
-    background: #334155;
-}
-
-.table-wrap {
-    overflow-x: auto;
 }
 
 progress {
@@ -142,47 +104,24 @@ progress {
     margin-top: 20px;
 }
 
-.pending {
-    color: #facc15;
-}
-
-.completed {
-    color: #4ade80;
-}
-
-.missed {
-    color: #f87171;
-}
-
 #history {
     background: #020617;
-    border-radius: 8px;
     padding: 15px;
-    height: 180px;
+    border-radius: 10px;
+    height: 200px;
     overflow-y: auto;
     white-space: pre-wrap;
-    font-family: monospace;
-    line-height: 1.6;
 }
 
 .notice {
     color: #94a3b8;
-    font-size: 13px;
-}
-
-#testTarget {
-    color: #38bdf8;
+    font-size: 14px;
 }
 
 @media(max-width: 650px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    body {
-        padding: 10px;
-    }
+    .grid { grid-template-columns: 1fr; }
 }
+
 </style>
 </head>
 
@@ -190,19 +129,13 @@ progress {
 
 <div class="container">
 
-<h1>Automatic Click Scheduler</h1>
-
-<p class="subtitle">
-    Local Website Testing Dashboard
-</p>
+<h1>Automatic Test Scheduler</h1>
 
 <div class="card">
 
-    <div class="clock" id="clock">00:00:00</div>
+    <div class="clock" id="clock"></div>
 
-    <p class="subtitle" id="currentDate"></p>
-
-    <p class="subtitle">
+    <p style="text-align:center">
         Malaysia Time (GMT+8)
     </p>
 
@@ -212,29 +145,19 @@ progress {
 
 <h2>Schedule Configuration</h2>
 
-<label>Website URL (Reference)</label>
+<label>Test Server</label>
 
-<input type="url" id="website"
-placeholder="https://example.com">
-
-<p class="notice">
-    Saved for reference only. External URLs
-    are not automatically visited.
-</p>
+<input value="Local test server" readonly>
 
 <label>Scheduled Date</label>
-
-<input type="date" id="scheduleDate">
+<input type="date" id="date">
 
 <label>Scheduled Time</label>
+<input type="time" id="time">
 
-<input type="time" id="scheduleTime"
-value="07:30">
-
-<label>Number of Test Clicks</label>
-
-<input type="number" id="clickCount"
-value="10" min="1" max="1000">
+<label>Number of Test Requests</label>
+<input type="number" id="count"
+       value="10" min="1" max="100">
 
 <button class="blue full" onclick="addSchedule()">
     + Add Schedule
@@ -254,7 +177,7 @@ value="10" min="1" max="1000">
     </div>
 
     <div class="stat">
-        Completed
+        Successful Requests
         <div class="number" id="completed">0</div>
     </div>
 
@@ -265,10 +188,8 @@ value="10" min="1" max="1000">
 
 </div>
 
-<progress id="progress" value="0" max="100">
+<progress id="progress" max="100" value="0">
 </progress>
-
-<p class="subtitle" id="percentage">0%</p>
 
 </div>
 
@@ -276,90 +197,68 @@ value="10" min="1" max="1000">
 
 <h2>Scheduled Tasks</h2>
 
-<div class="table-wrap">
+<div style="overflow-x:auto">
 
 <table>
 
 <thead>
 <tr>
-    <th>Website</th>
     <th>Date</th>
     <th>Time</th>
-    <th>Clicks</th>
+    <th>Target</th>
     <th>Completed</th>
     <th>Status</th>
-    <th>Action</th>
 </tr>
 </thead>
 
-<tbody id="scheduleList"></tbody>
+<tbody id="tasks"></tbody>
 
 </table>
 
 </div>
-
 </div>
 
 <div class="card">
 
-<h2>Scheduler Controls</h2>
+<h2>Controls</h2>
 
-<button class="green" onclick="startScheduler()">
-    ▶ Start Bot
+<button class="green" onclick="startBot()">
+    Start Bot
 </button>
 
-<button class="red" onclick="stopScheduler()">
-    ■ Stop Bot
+<button class="red" onclick="stopBot()">
+    Stop Bot
 </button>
 
-<button class="grey" onclick="resetAll()">
-    Reset All
+<button class="blue" onclick="resetBot()">
+    Reset
 </button>
 
-<p id="status" style="color:#f87171">
-    Scheduler Stopped
-</p>
-
-<a id="testTarget" href="#testTarget">
-    Local Test Link
-</a>
+<p id="status">Stopped</p>
 
 </div>
 
 <div class="card">
 
 <h2>Activity History</h2>
-
 <div id="history"></div>
-
-<button class="grey" onclick="clearHistory()">
-    Clear History
-</button>
 
 </div>
 
 <p class="notice">
-    Local testing only. Keep the browser open
-    and your computer awake while running.
+    Local server testing only.
+    No external affiliate traffic is generated.
 </p>
 
 </div>
 
 <script>
 
-// GLOBAL SETTINGS
-
-const STORAGE_KEY = "clickSchedulerV3";
-
 let schedules = [];
-let history = [];
 let running = false;
-let activeTask = null;
+let busy = false;
 
-
-// MALAYSIA TIME
-
-function getMalaysiaTime() {
+function malaysiaTime() {
 
     const parts = new Intl.DateTimeFormat(
         "en-GB", {
@@ -376,9 +275,7 @@ function getMalaysiaTime() {
 
     const p = {};
 
-    parts.forEach(item => {
-        p[item.type] = item.value;
-    });
+    parts.forEach(x => p[x.type] = x.value);
 
     return {
         date: `${p.year}-${p.month}-${p.day}`,
@@ -386,161 +283,59 @@ function getMalaysiaTime() {
     };
 }
 
-function updateClock() {
+function addLog(message) {
 
-    const now = getMalaysiaTime();
+    const history =
+        document.getElementById("history");
 
-    document.getElementById("clock")
-        .textContent = now.time;
+    history.textContent +=
+        "[" + malaysiaTime().time + "] " +
+        message + "\n";
 
-    document.getElementById("currentDate")
-        .textContent = now.date;
+    history.scrollTop = history.scrollHeight;
 }
-
-
-// SAVE DATA
-
-function saveData() {
-
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify({
-                schedules,
-                history
-            })
-        );
-    } catch (error) {
-        console.warn("Storage unavailable", error);
-    }
-}
-
-function loadData() {
-
-    try {
-
-        const data = JSON.parse(
-            localStorage.getItem(STORAGE_KEY)
-        );
-
-        if (data) {
-            schedules = Array.isArray(data.schedules)
-                ? data.schedules : [];
-
-            history = Array.isArray(data.history)
-                ? data.history : [];
-        }
-
-    } catch (error) {
-
-        schedules = [];
-        history = [];
-
-    }
-
-    renderSchedules();
-    renderHistory();
-}
-
-
-// ADD SCHEDULE
 
 function addSchedule() {
 
-    let website = document.getElementById(
-        "website"
-    ).value.trim();
-
-    const date = document.getElementById(
-        "scheduleDate"
-    ).value;
-
-    const time = document.getElementById(
-        "scheduleTime"
-    ).value;
-
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
     const count = Number(
-        document.getElementById("clickCount").value
+        document.getElementById("count").value
     );
 
-    if (!website || !date || !time ||
+    if (!date || !time ||
         !Number.isInteger(count) ||
-        count < 1 || count > 1000) {
+        count < 1 || count > 100) {
 
-        alert("Please complete all fields.");
+        alert("Enter valid schedule details.");
         return;
     }
 
-    if (!/^https?:\/\//i.test(website)) {
-        website = "https://" + website;
-    }
+    const now = malaysiaTime();
 
-    try {
+    if (date + time <
+        now.date + now.time.slice(0, 5)) {
 
-        const parsed = new URL(website);
-
-        if (!["http:", "https:"].includes(
-            parsed.protocol
-        )) {
-            throw new Error("Invalid URL");
-        }
-
-    } catch (error) {
-
-        alert("Please enter a valid website link.");
-        return;
-
-    }
-
-    const now = getMalaysiaTime();
-
-    const selected = date + "T" + time;
-
-    const current =
-        now.date + "T" + now.time.slice(0, 5);
-
-    if (selected < current) {
-
-        alert("Scheduled time has already passed.");
+        alert("Choose a future time.");
         return;
     }
 
     schedules.push({
-
-        id: Date.now() + "-" + Math.random(),
-        website: website,
-        date: date,
-        time: time,
-        count: count,
+        date,
+        time,
+        count,
         completed: 0,
         status: "Pending"
-
     });
 
-    schedules.sort((a, b) =>
+    addLog("Schedule added: " + time);
 
-        (a.date + a.time).localeCompare(
-            b.date + b.time
-        )
-
-    );
-
-    addLog(
-        "Added schedule: " + date + " " +
-        time + " | " + count + " test clicks"
-    );
-
-    saveData();
-    renderSchedules();
+    render();
 }
 
+function render() {
 
-// DISPLAY SCHEDULES
-
-function renderSchedules() {
-
-    const list =
-        document.getElementById("scheduleList");
+    const list = document.getElementById("tasks");
 
     list.replaceChildren();
 
@@ -548,93 +343,33 @@ function renderSchedules() {
 
         const row = document.createElement("tr");
 
-        const values = [
-            task.website,
+        [
             task.date,
             task.time,
             task.count,
             task.completed,
             task.status
-        ];
+        ].forEach(value => {
 
-        values.forEach((value, index) => {
-
-            const cell =
-                document.createElement("td");
+            const cell = document.createElement("td");
 
             cell.textContent = value;
-
-            if (index === 5) {
-
-                cell.className =
-                    task.status.toLowerCase();
-
-            }
 
             row.appendChild(cell);
 
         });
 
-        const action =
-            document.createElement("td");
-
-        const button =
-            document.createElement("button");
-
-        button.className = "red";
-        button.textContent = "Delete";
-
-        button.onclick = () =>
-            deleteSchedule(task.id);
-
-        action.appendChild(button);
-
-        row.appendChild(action);
-
         list.appendChild(row);
 
     });
 
-    updateStatistics();
-}
-
-
-// DELETE SCHEDULE
-
-function deleteSchedule(id) {
-
-    if (!confirm("Delete this schedule?")) {
-        return;
-    }
-
-    schedules = schedules.filter(
-        task => task.id !== id
-    );
-
-    saveData();
-    renderSchedules();
-}
-
-
-// UPDATE STATISTICS
-
-function updateStatistics() {
-
     const total = schedules.reduce(
-        (sum, task) => sum + task.count, 0
+        (sum, t) => sum + t.count, 0
     );
 
     const completed = schedules.reduce(
-        (sum, task) => sum + task.completed, 0
+        (sum, t) => sum + t.completed, 0
     );
-
-    const remaining = Math.max(
-        0, total - completed
-    );
-
-    const percentage = total > 0
-        ? completed / total * 100
-        : 0;
 
     document.getElementById("total")
         .textContent = total;
@@ -643,215 +378,157 @@ function updateStatistics() {
         .textContent = completed;
 
     document.getElementById("remaining")
-        .textContent = remaining;
+        .textContent = total - completed;
 
-    document.getElementById("progress")
-        .value = percentage;
-
-    document.getElementById("percentage")
-        .textContent = percentage.toFixed(1) + "%";
+    document.getElementById("progress").value =
+        total ? completed / total * 100 : 0;
 }
 
+function startBot() {
 
-// START BOT
+    if (location.origin !== "http://127.0.0.1:8000") {
 
-function startScheduler() {
+        alert("Start the local Python server first.");
+        return;
+
+    }
 
     running = true;
 
-    const status =
-        document.getElementById("status");
-
-    status.textContent = "Scheduler Running";
-    status.style.color = "#4ade80";
+    document.getElementById("status")
+        .textContent = "Running";
 
     addLog("Scheduler started");
-
-    checkSchedules();
 }
 
-
-// STOP BOT
-
-function stopScheduler() {
+function stopBot() {
 
     running = false;
 
-    const status =
-        document.getElementById("status");
-
-    status.textContent = "Scheduler Stopped";
-    status.style.color = "#f87171";
+    document.getElementById("status")
+        .textContent = "Stopped";
 
     addLog("Scheduler stopped");
 }
 
+async function executeTask(task) {
 
-// LOCAL TEST LINK
+    busy = true;
+    task.status = "Running";
+    render();
 
-document.getElementById("testTarget")
-.addEventListener("click", function(event) {
+    try {
 
-    event.preventDefault();
+        while (running &&
+               task.completed < task.count) {
 
-    if (activeTask &&
-        activeTask.completed < activeTask.count) {
+            const response = await fetch(
+                "/test-click",
+                {
+                    method: "POST",
+                    signal: AbortSignal.timeout(5000)
+                }
+            );
 
-        activeTask.completed++;
+            if (!response.ok) {
+                throw new Error("Server error");
+            }
 
-    }
-});
+            const result = await response.json();
 
+            if (!result.success) {
+                throw new Error("Test failed");
+            }
 
-// EXECUTE LOCAL TEST TASK
+            task.completed++;
 
-function executeTask(task) {
+            render();
 
-    activeTask = task;
+            await new Promise(
+                resolve => setTimeout(resolve, 500)
+            );
 
-    while (running &&
-           task.completed < task.count) {
-
-        document.getElementById(
-            "testTarget"
-        ).click();
-
-    }
-
-    if (task.completed === task.count) {
-
-        task.status = "Completed";
-
-    }
-
-    activeTask = null;
-
-    addLog(
-        task.time + " | Completed " +
-        task.completed + "/" +
-        task.count + " local test clicks"
-    );
-
-    saveData();
-    renderSchedules();
-}
-
-
-// CHECK SCHEDULED TIME
-
-function checkSchedules() {
-
-    if (!running) return;
-
-    const now = getMalaysiaTime();
-
-    const current =
-        now.date + "T" + now.time.slice(0, 5);
-
-    schedules.forEach(task => {
-
-        if (task.status !== "Pending") {
-            return;
         }
 
-        const scheduled =
-            task.date + "T" + task.time;
+        task.status =
+            task.completed === task.count
+            ? "Completed" : "Stopped";
+
+    } catch (error) {
+
+        task.status = "Failed";
+        addLog(error.message);
+
+    } finally {
+
+        busy = false;
+
+        addLog(
+            task.status + ": " +
+            task.completed + "/" +
+            task.count
+        );
+
+        render();
+    }
+}
+
+async function checkSchedules() {
+
+    const now = malaysiaTime();
+
+    document.getElementById("clock")
+        .textContent = now.time;
+
+    if (!running || busy) return;
+
+    const current =
+        now.date + now.time.slice(0, 5);
+
+    for (const task of schedules) {
+
+        if (task.status !== "Pending") continue;
+
+        const scheduled = task.date + task.time;
 
         if (current === scheduled) {
 
-            executeTask(task);
+            await executeTask(task);
+            break;
 
         } else if (current > scheduled) {
 
             task.status = "Missed";
-
-            addLog(
-                "Missed: " +
-                task.date + " " + task.time
-            );
-
-            saveData();
-            renderSchedules();
+            render();
 
         }
-
-    });
+    }
 }
 
+function resetBot() {
 
-// ACTIVITY LOG
-
-function addLog(message) {
-
-    const now = getMalaysiaTime();
-
-    history.push(
-        "[" + now.date + " " + now.time +
-        "] " + message
-    );
-
-    history = history.slice(-300);
-
-    renderHistory();
-    saveData();
-}
-
-function renderHistory() {
-
-    const box =
-        document.getElementById("history");
-
-    box.textContent = history.length
-        ? history.join("\n")
-        : "No activity recorded.";
-
-    box.scrollTop = box.scrollHeight;
-}
-
-function clearHistory() {
-
-    history = [];
-
-    saveData();
-    renderHistory();
-}
-
-
-// RESET ALL
-
-function resetAll() {
-
-    if (!confirm(
-        "Delete all schedules and history?"
-    )) {
+    if (busy) {
+        alert("Stop the running task first.");
         return;
     }
 
-    stopScheduler();
+    stopBot();
 
     schedules = [];
-    history = [];
 
-    saveData();
-    renderSchedules();
-    renderHistory();
+    document.getElementById("history")
+        .textContent = "";
+
+    render();
 }
 
+document.getElementById("date").value =
+    malaysiaTime().date;
 
-// INITIALIZE
+render();
+checkSchedules();
 
-document.getElementById("scheduleDate")
-    .value = getMalaysiaTime().date;
-
-loadData();
-updateClock();
-
-setInterval(() => {
-
-    updateClock();
-    checkSchedules();
-
-}, 500);
+setInterval(checkSchedules, 500);
 
 </script>
 
