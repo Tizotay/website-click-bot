@@ -3,13 +3,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automatic Click Scheduler</title>
 
 <style>
-
 * {
     box-sizing: border-box;
 }
@@ -18,7 +15,7 @@ body {
     margin: 0;
     padding: 25px;
     background: #0f172a;
-    color: #ffffff;
+    color: white;
     font-family: Arial, sans-serif;
 }
 
@@ -28,33 +25,15 @@ body {
 }
 
 h1 {
+    text-align: center;
     color: #38bdf8;
-    text-align: center;
-}
-
-.subtitle {
-    text-align: center;
-    color: #94a3b8;
 }
 
 .card {
     background: #1e293b;
-    padding: 25px;
+    padding: 22px;
     border-radius: 15px;
     margin-bottom: 20px;
-}
-
-.clock {
-    font-size: 38px;
-    font-weight: bold;
-    text-align: center;
-    color: #4ade80;
-}
-
-.date {
-    text-align: center;
-    color: #94a3b8;
-    margin-top: 10px;
 }
 
 label {
@@ -63,34 +42,26 @@ label {
     margin-bottom: 8px;
 }
 
-input, select {
+input {
     width: 100%;
     padding: 13px;
-    border: 1px solid #475569;
     border-radius: 8px;
-    background: #ffffff;
-    color: #111827;
+    border: 1px solid #64748b;
     font-size: 16px;
 }
 
 button {
-    border: none;
     padding: 12px 18px;
+    border: none;
     border-radius: 8px;
     color: white;
-    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    margin: 5px 0;
+    margin-top: 10px;
 }
 
 button:hover {
     opacity: 0.85;
-}
-
-button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
 }
 
 .blue {
@@ -109,50 +80,51 @@ button:disabled {
     background: #475569;
 }
 
-.orange {
-    background: #d97706;
-}
-
 .full {
     width: 100%;
-    margin-top: 15px;
+}
+
+.clock {
+    font-size: 38px;
+    color: #4ade80;
+    text-align: center;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #94a3b8;
+    text-align: center;
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+    gap: 12px;
 }
 
 .stat {
-    padding: 20px;
     background: #334155;
-    border-radius: 12px;
+    border-radius: 10px;
+    padding: 20px;
     text-align: center;
 }
 
-.stat-value {
-    font-size: 32px;
+.number {
     color: #4ade80;
+    font-size: 32px;
     margin-top: 10px;
-    font-weight: bold;
-}
-
-.stat-label {
-    color: #cbd5e1;
-    font-size: 14px;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
 }
 
 th, td {
-    border-bottom: 1px solid #475569;
     padding: 12px;
+    border-bottom: 1px solid #475569;
     text-align: center;
+    overflow-wrap: anywhere;
 }
 
 th {
@@ -163,6 +135,13 @@ th {
     overflow-x: auto;
 }
 
+progress {
+    width: 100%;
+    height: 25px;
+    accent-color: #22c55e;
+    margin-top: 20px;
+}
+
 .pending {
     color: #facc15;
 }
@@ -171,81 +150,39 @@ th {
     color: #4ade80;
 }
 
-.running {
-    color: #38bdf8;
-}
-
 .missed {
     color: #f87171;
 }
 
-.progress-container {
-    width: 100%;
-    height: 20px;
-    background: #475569;
-    border-radius: 10px;
-    overflow: hidden;
-    margin-top: 15px;
-}
-
-.progress-bar {
-    width: 0%;
-    height: 100%;
-    background: #22c55e;
-    transition: width 0.3s;
-}
-
 #history {
-    background: #0f172a;
-    padding: 15px;
-    height: 200px;
-    overflow-y: auto;
+    background: #020617;
     border-radius: 8px;
-    font-family: monospace;
-    font-size: 13px;
-    line-height: 1.8;
+    padding: 15px;
+    height: 180px;
+    overflow-y: auto;
     white-space: pre-wrap;
-}
-
-#status {
-    font-weight: bold;
-    text-align: center;
-}
-
-.controls {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.controls button {
-    flex: 1;
-}
-
-.notice {
-    font-size: 13px;
-    color: #94a3b8;
+    font-family: monospace;
     line-height: 1.6;
 }
 
-#testTarget {
-    display: none;
+.notice {
+    color: #94a3b8;
+    font-size: 13px;
 }
 
-@media (max-width: 650px) {
+#testTarget {
+    color: #38bdf8;
+}
+
+@media(max-width: 650px) {
     .grid {
         grid-template-columns: 1fr;
     }
 
     body {
-        padding: 12px;
-    }
-
-    .card {
-        padding: 15px;
+        padding: 10px;
     }
 }
-
 </style>
 </head>
 
@@ -256,16 +193,14 @@ th {
 <h1>Automatic Click Scheduler</h1>
 
 <p class="subtitle">
-    Local Automation Testing Dashboard
+    Local Website Testing Dashboard
 </p>
-
-<!-- CLOCK -->
 
 <div class="card">
 
     <div class="clock" id="clock">00:00:00</div>
 
-    <div class="date" id="currentDate"></div>
+    <p class="subtitle" id="currentDate"></p>
 
     <p class="subtitle">
         Malaysia Time (GMT+8)
@@ -273,218 +208,156 @@ th {
 
 </div>
 
-<!-- ADD SCHEDULE -->
-
 <div class="card">
 
-    <h2>Schedule Configuration</h2>
+<h2>Schedule Configuration</h2>
 
-    <label>Scheduled Date</label>
+<label>Website URL (Reference)</label>
 
-    <input type="date" id="scheduleDate">
+<input type="url" id="website"
+placeholder="https://example.com">
 
-    <label>Scheduled Time</label>
+<p class="notice">
+    Saved for reference only. External URLs
+    are not automatically visited.
+</p>
 
-    <input type="time" id="scheduleTime"
-           value="07:30">
+<label>Scheduled Date</label>
 
-    <label>Number of Test Clicks</label>
+<input type="date" id="scheduleDate">
 
-    <input type="number" id="clickCount"
-           value="10" min="1" max="1000">
+<label>Scheduled Time</label>
 
-    <button class="blue full"
-            id="addButton"
-            onclick="addSchedule()">
+<input type="time" id="scheduleTime"
+value="07:30">
 
-        + Add Schedule
+<label>Number of Test Clicks</label>
 
-    </button>
+<input type="number" id="clickCount"
+value="10" min="1" max="1000">
 
-    <button class="grey full"
-            id="cancelEdit"
-            onclick="cancelEdit()"
-            style="display:none">
-
-        Cancel Edit
-
-    </button>
-
-</div>
-
-<!-- STATISTICS -->
-
-<div class="card">
-
-    <h2>Statistics</h2>
-
-    <div class="grid">
-
-        <div class="stat">
-            <div class="stat-label">
-                Total Scheduled
-            </div>
-
-            <div class="stat-value"
-                 id="totalScheduled">0</div>
-        </div>
-
-        <div class="stat">
-
-            <div class="stat-label">
-                Completed Test Clicks
-            </div>
-
-            <div class="stat-value"
-                 id="totalCompleted">0</div>
-
-        </div>
-
-        <div class="stat">
-
-            <div class="stat-label">
-                Remaining Clicks
-            </div>
-
-            <div class="stat-value"
-                 id="totalRemaining">0</div>
-
-        </div>
-
-    </div>
-
-    <div class="progress-container">
-
-        <div class="progress-bar"
-             id="progressBar"></div>
-
-    </div>
-
-    <p id="progressText"
-       style="text-align:center">0%</p>
-
-</div>
-
-<!-- SCHEDULE TABLE -->
-
-<div class="card">
-
-    <h2>Scheduled Tasks</h2>
-
-    <div class="table-wrap">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Target</th>
-                    <th>Completed</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody id="scheduleList"></tbody>
-
-        </table>
-
-    </div>
-
-</div>
-
-<!-- CONTROLS -->
-
-<div class="card">
-
-    <h2>Scheduler Controls</h2>
-
-    <div class="controls">
-
-        <button class="green"
-                onclick="startScheduler()">
-            ▶ Start
-        </button>
-
-        <button class="red"
-                onclick="stopScheduler()">
-            ■ Stop
-        </button>
-
-        <button class="grey"
-                onclick="clearCompleted()">
-            Clear Finished
-        </button>
-
-        <button class="orange"
-                onclick="resetAll()">
-            Reset All
-        </button>
-
-    </div>
-
-    <p id="status" style="color:#f87171">
-        Scheduler Stopped
-    </p>
-
-</div>
-
-<!-- ACTIVITY HISTORY -->
-
-<div class="card">
-
-    <h2>Activity History</h2>
-
-    <div id="history"></div>
-
-    <button class="grey"
-            onclick="clearHistory()">
-
-        Clear History
-
-    </button>
-
-</div>
-
-<!-- NOTICE -->
-
-<div class="card notice">
-
-    This scheduler performs local test clicks only.
-    It does not visit external affiliate websites.
-
-    Keep the browser open and computer awake
-    while the scheduler is running.
-
-</div>
-
-<!-- LOCAL TEST TARGET -->
-
-<button id="testTarget">
-    Local Test Button
+<button class="blue full" onclick="addSchedule()">
+    + Add Schedule
 </button>
+
+</div>
+
+<div class="card">
+
+<h2>Statistics</h2>
+
+<div class="grid">
+
+    <div class="stat">
+        Total Scheduled
+        <div class="number" id="total">0</div>
+    </div>
+
+    <div class="stat">
+        Completed
+        <div class="number" id="completed">0</div>
+    </div>
+
+    <div class="stat">
+        Remaining
+        <div class="number" id="remaining">0</div>
+    </div>
+
+</div>
+
+<progress id="progress" value="0" max="100">
+</progress>
+
+<p class="subtitle" id="percentage">0%</p>
+
+</div>
+
+<div class="card">
+
+<h2>Scheduled Tasks</h2>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+    <th>Website</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Clicks</th>
+    <th>Completed</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+</thead>
+
+<tbody id="scheduleList"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Scheduler Controls</h2>
+
+<button class="green" onclick="startScheduler()">
+    ▶ Start Bot
+</button>
+
+<button class="red" onclick="stopScheduler()">
+    ■ Stop Bot
+</button>
+
+<button class="grey" onclick="resetAll()">
+    Reset All
+</button>
+
+<p id="status" style="color:#f87171">
+    Scheduler Stopped
+</p>
+
+<a id="testTarget" href="#testTarget">
+    Local Test Link
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>Activity History</h2>
+
+<div id="history"></div>
+
+<button class="grey" onclick="clearHistory()">
+    Clear History
+</button>
+
+</div>
+
+<p class="notice">
+    Local testing only. Keep the browser open
+    and your computer awake while running.
+</p>
 
 </div>
 
 <script>
 
-// ================================
-// GLOBAL VARIABLES
-// ================================
+// GLOBAL SETTINGS
 
-const STORAGE_KEY = "localSchedulerV2";
+const STORAGE_KEY = "clickSchedulerV3";
 
 let schedules = [];
 let history = [];
 let running = false;
-let editId = null;
 let activeTask = null;
 
 
-// ================================
-// MALAYSIA DATE AND TIME
-// ================================
+// MALAYSIA TIME
 
 function getMalaysiaTime() {
 
@@ -525,9 +398,7 @@ function updateClock() {
 }
 
 
-// ================================
-// SAVE AND LOAD
-// ================================
+// SAVE DATA
 
 function saveData() {
 
@@ -539,9 +410,8 @@ function saveData() {
                 history
             })
         );
-
     } catch (error) {
-        console.warn("Unable to save data.", error);
+        console.warn("Storage unavailable", error);
     }
 }
 
@@ -549,25 +419,16 @@ function loadData() {
 
     try {
 
-        const saved = JSON.parse(
+        const data = JSON.parse(
             localStorage.getItem(STORAGE_KEY)
         );
 
-        if (saved) {
+        if (data) {
+            schedules = Array.isArray(data.schedules)
+                ? data.schedules : [];
 
-            schedules = Array.isArray(saved.schedules)
-                ? saved.schedules : [];
-
-            history = Array.isArray(saved.history)
-                ? saved.history : [];
-
-            schedules.forEach(task => {
-
-                if (task.status === "Running") {
-                    task.status = "Pending";
-                }
-
-            });
+            history = Array.isArray(data.history)
+                ? data.history : [];
         }
 
     } catch (error) {
@@ -582,11 +443,13 @@ function loadData() {
 }
 
 
-// ================================
-// ADD OR EDIT SCHEDULE
-// ================================
+// ADD SCHEDULE
 
 function addSchedule() {
+
+    let website = document.getElementById(
+        "website"
+    ).value.trim();
 
     const date = document.getElementById(
         "scheduleDate"
@@ -600,165 +463,84 @@ function addSchedule() {
         document.getElementById("clickCount").value
     );
 
-    if (!date || !time ||
+    if (!website || !date || !time ||
         !Number.isInteger(count) ||
         count < 1 || count > 1000) {
 
-        alert("Please enter valid schedule details.");
+        alert("Please complete all fields.");
         return;
+    }
+
+    if (!/^https?:\/\//i.test(website)) {
+        website = "https://" + website;
+    }
+
+    try {
+
+        const parsed = new URL(website);
+
+        if (!["http:", "https:"].includes(
+            parsed.protocol
+        )) {
+            throw new Error("Invalid URL");
+        }
+
+    } catch (error) {
+
+        alert("Please enter a valid website link.");
+        return;
+
     }
 
     const now = getMalaysiaTime();
 
     const selected = date + "T" + time;
 
-    const current = now.date + "T" +
-                    now.time.slice(0, 5);
+    const current =
+        now.date + "T" + now.time.slice(0, 5);
 
     if (selected < current) {
 
-        alert("Please select a future date and time.");
+        alert("Scheduled time has already passed.");
         return;
     }
 
-    if (editId !== null) {
+    schedules.push({
 
-        const task = schedules.find(
-            item => item.id === editId
-        );
+        id: Date.now() + "-" + Math.random(),
+        website: website,
+        date: date,
+        time: time,
+        count: count,
+        completed: 0,
+        status: "Pending"
 
-        if (task && task.status === "Pending") {
-
-            task.date = date;
-            task.time = time;
-            task.count = count;
-
-            addLog("Schedule updated: " +
-                   date + " " + time);
-        }
-
-    } else {
-
-        schedules.push({
-
-            id: Date.now() + "-" + Math.random(),
-            date: date,
-            time: time,
-            count: count,
-            completed: 0,
-            status: "Pending"
-
-        });
-
-        addLog(
-            "Added: " + date + " " + time +
-            " | " + count + " test clicks"
-        );
-    }
+    });
 
     schedules.sort((a, b) =>
+
         (a.date + a.time).localeCompare(
             b.date + b.time
         )
+
     );
 
-    cancelEdit();
-    saveData();
-    renderSchedules();
-}
-
-
-// ================================
-// EDIT SCHEDULE
-// ================================
-
-function editSchedule(id) {
-
-    const task = schedules.find(
-        item => item.id === id
+    addLog(
+        "Added schedule: " + date + " " +
+        time + " | " + count + " test clicks"
     );
-
-    if (!task || task.status !== "Pending") {
-        return;
-    }
-
-    editId = id;
-
-    document.getElementById("scheduleDate")
-        .value = task.date;
-
-    document.getElementById("scheduleTime")
-        .value = task.time;
-
-    document.getElementById("clickCount")
-        .value = task.count;
-
-    document.getElementById("addButton")
-        .textContent = "Save Changes";
-
-    document.getElementById("cancelEdit")
-        .style.display = "block";
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-}
-
-function cancelEdit() {
-
-    editId = null;
-
-    document.getElementById("addButton")
-        .textContent = "+ Add Schedule";
-
-    document.getElementById("cancelEdit")
-        .style.display = "none";
-}
-
-
-// ================================
-// DELETE SCHEDULE
-// ================================
-
-function deleteSchedule(id) {
-
-    const task = schedules.find(
-        item => item.id === id
-    );
-
-    if (!task || task.status === "Running") {
-        return;
-    }
-
-    if (!confirm("Delete this schedule?")) {
-        return;
-    }
-
-    schedules = schedules.filter(
-        item => item.id !== id
-    );
-
-    if (editId === id) {
-        cancelEdit();
-    }
-
-    addLog("Schedule deleted");
 
     saveData();
     renderSchedules();
 }
 
 
-// ================================
 // DISPLAY SCHEDULES
-// ================================
 
 function renderSchedules() {
 
-    const list = document.getElementById(
-        "scheduleList"
-    );
+    const list =
+        document.getElementById("scheduleList");
 
     list.replaceChildren();
 
@@ -767,6 +549,7 @@ function renderSchedules() {
         const row = document.createElement("tr");
 
         const values = [
+            task.website,
             task.date,
             task.time,
             task.count,
@@ -776,70 +559,64 @@ function renderSchedules() {
 
         values.forEach((value, index) => {
 
-            const cell = document.createElement("td");
+            const cell =
+                document.createElement("td");
 
             cell.textContent = value;
 
-            if (index === 4) {
+            if (index === 5) {
 
                 cell.className =
                     task.status.toLowerCase();
+
             }
 
             row.appendChild(cell);
+
         });
 
-        const actions = document.createElement("td");
+        const action =
+            document.createElement("td");
 
-        const edit = document.createElement("button");
+        const button =
+            document.createElement("button");
 
-        edit.textContent = "Edit";
-        edit.className = "blue";
+        button.className = "red";
+        button.textContent = "Delete";
 
-        edit.disabled =
-            task.status !== "Pending";
-
-        edit.onclick = () =>
-            editSchedule(task.id);
-
-        const remove = document.createElement("button");
-
-        remove.textContent = "Delete";
-        remove.className = "red";
-
-        remove.disabled =
-            task.status === "Running";
-
-        remove.onclick = () =>
+        button.onclick = () =>
             deleteSchedule(task.id);
 
-        actions.append(edit, " ", remove);
+        action.appendChild(button);
 
-        row.appendChild(actions);
+        row.appendChild(action);
 
         list.appendChild(row);
 
     });
 
-    if (schedules.length === 0) {
-
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-
-        cell.colSpan = 6;
-        cell.textContent = "No schedules added.";
-
-        row.appendChild(cell);
-        list.appendChild(row);
-    }
-
     updateStatistics();
 }
 
 
-// ================================
-// STATISTICS
-// ================================
+// DELETE SCHEDULE
+
+function deleteSchedule(id) {
+
+    if (!confirm("Delete this schedule?")) {
+        return;
+    }
+
+    schedules = schedules.filter(
+        task => task.id !== id
+    );
+
+    saveData();
+    renderSchedules();
+}
+
+
+// UPDATE STATISTICS
 
 function updateStatistics() {
 
@@ -859,34 +636,31 @@ function updateStatistics() {
         ? completed / total * 100
         : 0;
 
-    document.getElementById("totalScheduled")
+    document.getElementById("total")
         .textContent = total;
 
-    document.getElementById("totalCompleted")
+    document.getElementById("completed")
         .textContent = completed;
 
-    document.getElementById("totalRemaining")
+    document.getElementById("remaining")
         .textContent = remaining;
 
-    document.getElementById("progressBar")
-        .style.width = percentage + "%";
+    document.getElementById("progress")
+        .value = percentage;
 
-    document.getElementById("progressText")
+    document.getElementById("percentage")
         .textContent = percentage.toFixed(1) + "%";
 }
 
 
-// ================================
-// START AND STOP
-// ================================
+// START BOT
 
 function startScheduler() {
 
     running = true;
 
-    const status = document.getElementById(
-        "status"
-    );
+    const status =
+        document.getElementById("status");
 
     status.textContent = "Scheduler Running";
     status.style.color = "#4ade80";
@@ -896,54 +670,47 @@ function startScheduler() {
     checkSchedules();
 }
 
+
+// STOP BOT
+
 function stopScheduler() {
 
     running = false;
 
-    const status = document.getElementById(
-        "status"
-    );
+    const status =
+        document.getElementById("status");
 
     status.textContent = "Scheduler Stopped";
     status.style.color = "#f87171";
 
     addLog("Scheduler stopped");
-
-    saveData();
 }
 
 
-// ================================
-// LOCAL TEST CLICK EXECUTION
-// ================================
+// LOCAL TEST LINK
 
 document.getElementById("testTarget")
-.addEventListener("click", function() {
+.addEventListener("click", function(event) {
+
+    event.preventDefault();
 
     if (activeTask &&
         activeTask.completed < activeTask.count) {
 
         activeTask.completed++;
-    }
 
+    }
 });
+
+
+// EXECUTE LOCAL TEST TASK
 
 function executeTask(task) {
 
-    task.status = "Running";
     activeTask = task;
 
-    renderSchedules();
-
-    addLog(
-        "Started: " + task.time +
-        " | Target: " + task.count
-    );
-
-    while (
-        running &&
-        task.completed < task.count
-    ) {
+    while (running &&
+           task.completed < task.count) {
 
         document.getElementById(
             "testTarget"
@@ -951,15 +718,18 @@ function executeTask(task) {
 
     }
 
-    task.status =
-        task.completed === task.count
-        ? "Completed" : "Pending";
+    if (task.completed === task.count) {
+
+        task.status = "Completed";
+
+    }
 
     activeTask = null;
 
     addLog(
-        task.status + ": " + task.completed +
-        "/" + task.count + " local test clicks"
+        task.time + " | Completed " +
+        task.completed + "/" +
+        task.count + " local test clicks"
     );
 
     saveData();
@@ -967,9 +737,7 @@ function executeTask(task) {
 }
 
 
-// ================================
-// AUTOMATIC TIME CHECK
-// ================================
+// CHECK SCHEDULED TIME
 
 function checkSchedules() {
 
@@ -979,8 +747,6 @@ function checkSchedules() {
 
     const current =
         now.date + "T" + now.time.slice(0, 5);
-
-    let changed = false;
 
     schedules.forEach(task => {
 
@@ -998,27 +764,22 @@ function checkSchedules() {
         } else if (current > scheduled) {
 
             task.status = "Missed";
-            changed = true;
 
             addLog(
-                "Missed schedule: " +
+                "Missed: " +
                 task.date + " " + task.time
             );
+
+            saveData();
+            renderSchedules();
+
         }
 
     });
-
-    if (changed) {
-
-        saveData();
-        renderSchedules();
-    }
 }
 
 
-// ================================
-// ACTIVITY HISTORY
-// ================================
+// ACTIVITY LOG
 
 function addLog(message) {
 
@@ -1029,9 +790,7 @@ function addLog(message) {
         "] " + message
     );
 
-    if (history.length > 300) {
-        history = history.slice(-300);
-    }
+    history = history.slice(-300);
 
     renderHistory();
     saveData();
@@ -1039,51 +798,31 @@ function addLog(message) {
 
 function renderHistory() {
 
-    const element = document.getElementById(
-        "history"
-    );
+    const box =
+        document.getElementById("history");
 
-    element.textContent = history.length
+    box.textContent = history.length
         ? history.join("\n")
         : "No activity recorded.";
 
-    element.scrollTop = element.scrollHeight;
+    box.scrollTop = box.scrollHeight;
 }
 
 function clearHistory() {
 
     history = [];
 
+    saveData();
     renderHistory();
-    saveData();
 }
 
 
-// ================================
-// CLEAR FINISHED TASKS
-// ================================
-
-function clearCompleted() {
-
-    schedules = schedules.filter(
-        task =>
-            task.status !== "Completed" &&
-            task.status !== "Missed"
-    );
-
-    saveData();
-    renderSchedules();
-}
-
-
-// ================================
-// RESET EVERYTHING
-// ================================
+// RESET ALL
 
 function resetAll() {
 
     if (!confirm(
-        "Delete all schedules and activity history?"
+        "Delete all schedules and history?"
     )) {
         return;
     }
@@ -1093,17 +832,13 @@ function resetAll() {
     schedules = [];
     history = [];
 
-    cancelEdit();
-
     saveData();
     renderSchedules();
     renderHistory();
 }
 
 
-// ================================
-// INITIALIZATION
-// ================================
+// INITIALIZE
 
 document.getElementById("scheduleDate")
     .value = getMalaysiaTime().date;
@@ -1111,7 +846,7 @@ document.getElementById("scheduleDate")
 loadData();
 updateClock();
 
-setInterval(function() {
+setInterval(() => {
 
     updateClock();
     checkSchedules();
