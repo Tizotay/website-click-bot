@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate Traffic Boost</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    max-width: 550px;
+    margin: 40px auto;
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #38bdf8;
+}
+
+label {
+    display: block;
+    margin-top: 20px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.price {
+    text-align: center;
+    font-size: 30px;
+    color: #4ade80;
+    margin: 20px;
+}
+
+.notice {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 Affiliate Traffic Boost</h1>
+
+<p style="text-align:center">
+Affiliate promotion campaign enquiry
+</p>
+
+<form id="orderForm">
+
+<label>Affiliate Website Link</label>
+<input type="url" id="url"
+placeholder="https://example.com/affiliate" required>
+
+<label>Select Target Package</label>
+
+<select id="package" onchange="updatePrice()">
+    <option value="6" data-clicks="200">
+        200 Clicks - RM6
+    </option>
+    <option value="12" data-clicks="500">
+        500 Clicks - RM12
+    </option>
+    <option value="18" data-clicks="1000">
+        1000 Clicks - RM18
+    </option>
+    <option value="20" data-clicks="1200">
+        1200 Clicks - RM20
+    </option>
+</select>
+
+<label>Preferred Delivery Period</label>
+<select id="days">
+    <option>1 Day</option>
+    <option>3 Days</option>
+    <option>7 Days</option>
+    <option>15 Days</option>
+    <option>30 Days</option>
+</select>
+
+<label>Telegram Username</label>
+<input type="text" id="telegram"
+placeholder="@username" required>
+
+<div class="price" id="price">RM6.00</div>
+
+<button type="submit">Generate Enquiry</button>
+
+</form>
+
+<textarea id="result" rows="8" readonly
+placeholder="Your enquiry will appear here">
+</textarea>
+
+<p class="notice">
+Prototype only. No payment is collected.
+Traffic targets are subject to campaign review
+and genuine visitor availability.
+</p>
+
+</div>
+
+<script>
+function updatePrice() {
+    const price = document.getElementById("package").value;
+
+    document.getElementById("price").textContent =
+        "RM" + Number(price).toFixed(2);
+}
+
+document.getElementById("orderForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const url = document.getElementById("url").value;
+    const host = new URL(url).hostname.toLowerCase();
+
+    if (/shopee|lazada|shope\\.ee/.test(host)) {
+        alert("Shopee and Lazada links are not supported.");
+        return;
+    }
+
+    const pkg = document.getElementById("package");
+    const clicks = pkg.selectedOptions[0].dataset.clicks;
+    const days = document.getElementById("days").value;
+    const telegram = document.getElementById("telegram").value;
+
+    document.getElementById("result").value =
+        "NEW CAMPAIGN ENQUIRY\n" +
+        "Website: " + url + "\n" +
+        "Target: " + clicks + " clicks\n" +
+        "Duration: " + days + "\n" +
+        "Telegram: " + telegram + "\n" +
+        "Estimated price: RM" + pkg.value;
+});
+</script>
+
+</body>
+</html>
